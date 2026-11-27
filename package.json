@@ -1,0 +1,26 @@
+{
+  "name": "sw-mobile-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile STEP CAD dimension & inspection viewer for Android (with .IGES/.STL/.SLDPRT fallback)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host --port 4173",
+    "cap:sync": "npm run build && npx cap sync android",
+    "serve:phone": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@wintaru/part-viewer": "^1.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.2",
+    "vite": "^8.4.0"
+  }
+}

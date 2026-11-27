@@ -1,0 +1,10 @@
+{
+  "name": "STEP看图 - 手机 CAD 三维尺寸查看器",
+  "short_name": "STEP看图",
+  "description": "安卓移动端 STEP / STP / IGES / STL / SLDPRT 三维尺寸测量与看图工具",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "orientation": "any"
+}

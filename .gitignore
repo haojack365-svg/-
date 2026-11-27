@@ -1,0 +1,11 @@
+node_modules/
+dist/
+scripts/.tmp/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+.DS_Store
+Thumbs.db

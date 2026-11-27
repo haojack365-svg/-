@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f1419" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>STEP看图 · 手机 CAD 尺寸查看</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 顶部栏 -->
+      <header class="top-bar">
+        <div class="title-wrap">
+          <div class="app-title" id="docTitle">STEP看图</div>
+          <div class="mode-badge" id="modeBadge">未加载模型</div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn primary-btn" id="btnOpenFile" title="打开模型文件">
+            打开STEP
+          </button>
+          <button class="icon-btn" id="btnFitView" title="居中适配">居中</button>
+        </div>
+        <input
+          type="file"
+          id="fileInput"
+          hidden
+          accept=".step,.stp,.iges,.igs,.stl,.sldprt,.sldasm,.dxf"
+        />
+      </header>
+
+      <!-- 主三维视口 -->
+      <main class="viewport-wrap">
+        <div id="canvasHost" class="canvas-host"></div>
+        <!-- 外接尺寸标尺悬浮层 -->
+        <div id="bboxOverlayLayer" class="dim-overlay-layer"></div>
+
+        <!-- 右上角快捷视角胶囊 -->
+        <div class="quick-views" id="quickViews">
+          <button data-view="iso">等轴</button>
+          <button data-view="front">前视</button>
+          <button data-view="top">俯视</button>
+          <button data-view="right">右视</button>
+        </div>
+
+        <!-- 左上角点面测尺寸 / 点对点测距实时读数卡 -->
+        <div class="measure-hud hidden" id="inspectHud">
+          <div class="measure-hud-title" id="inspectHudTitle">点击模型表面读取尺寸</div>
+          <div class="measure-hud-value" id="inspectHudBody"></div>
+          <button class="mini-btn" id="btnClearInspectHud">清除</button>
+        </div>
+
+        <!-- 加载提示遮罩 -->
+        <div class="loading-overlay hidden" id="loadingOverlay">
+          <div class="spinner"></div>
+          <div id="loadingText">正在解析 STEP 模型...</div>
+        </div>
+
+        <!-- 提示消息条 -->
+        <div class="toast hidden" id="toastMsg"></div>
+      </main>
+
+      <!-- 可收起底部功能抽屉（半高设计，不遮挡上方 3D 模型） -->
+      <section class="drawer hidden" id="bottomDrawer">
+        <div class="drawer-header">
+          <span class="drawer-title" id="drawerTitle">面板</span>
+          <button class="drawer-close" id="btnCloseDrawer" aria-label="关闭面板">收起 ✕</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+      </section>
+
+      <!-- 底部 4 功能导航栏 -->
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-btn active" data-tab="inspect">
+          <span class="nav-ico">📐</span>
+          <span>点面测尺寸</span>
+        </button>
+        <button class="nav-btn" data-tab="measure">
+          <span class="nav-ico">📏</span>
+          <span>点对点测距</span>
+        </button>
+        <button class="nav-btn" data-tab="section">
+          <span class="nav-ico">✂️</span>
+          <span>剖切</span>
+        </button>
+        <button class="nav-btn" data-tab="info">
+          <span class="nav-ico">⚙️</span>
+          <span>零部件/显示</span>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

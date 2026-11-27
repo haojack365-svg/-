@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SW看图</string>
+    <string name="title_activity_main">SW看图</string>
+    <string name="package_name">com.swviewer.mobile</string>
+    <string name="custom_url_scheme">com.swviewer.mobile</string>
+</resources>
